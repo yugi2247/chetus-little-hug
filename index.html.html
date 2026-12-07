@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f4">
+<title>A little hug for you, Chetu ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #654653;
+    background: radial-gradient(circle at top left, #fff8f1, transparent 42%),
+                linear-gradient(145deg, #fff0f4, #f8e8f3 55%, #fcefe8);
+  }
+  .card {
+    width: min(100%, 520px); text-align: center; padding: 38px 27px;
+    border: 1px solid rgba(255,255,255,.9); border-radius: 28px;
+    background: rgba(255,255,255,.76);
+    box-shadow: 0 18px 55px rgba(137, 83, 105, .13);
+    position: relative; z-index: 1;
+  }
+  .tiny { font: 12px/1.4 Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #b17a90; }
+  h1 { font-size: clamp(34px, 8vw, 48px); font-weight: normal; margin: 14px 0 10px; color: #a65e7b; }
+  .sub { font: 15px/1.7 Arial, sans-serif; color: #987783; margin: 0 auto 26px; max-width: 360px; }
+  .heart { font-size: 42px; margin: 12px 0 20px; animation: beat 1.8s infinite; }
+  button {
+    border: 0; border-radius: 999px; padding: 15px 25px; cursor: pointer;
+    color: white; background: linear-gradient(110deg, #d88ca7, #bc7897);
+    font: 600 15px Arial, sans-serif; box-shadow: 0 8px 20px rgba(188,120,151,.25);
+  }
+  button:focus-visible { outline: 3px solid #8c4d6a; outline-offset: 4px; }
+  #note { display: none; margin-top: 28px; animation: appear .8s ease both; }
+  #note p { font: 16px/1.9 Arial, sans-serif; margin: 0 0 15px; }
+  .sign { color: #a65e7b; font: italic 19px Georgia, serif; margin-top: 20px; }
+  .small { color: #aa8995; font: 12px/1.6 Arial, sans-serif; margin-top: 24px; }
+  .petal { position: fixed; top: -30px; opacity: .45; pointer-events: none; animation: fall linear infinite; }
+  @keyframes beat { 0%,100% {transform:scale(1)} 50% {transform:scale(1.12)} }
+  @keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:translateY(0)} }
+  @keyframes fall { to { transform: translateY(110vh) rotate(300deg); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="tiny">A little reminder for you</div>
+  <h1>Hey Chetu</h1>
+  <p class="sub">I made this little page just to bring a small smile to your face Chetu ❤️</p>
+  <div class="heart">♡</div>
+  <button id="open" type="button">Open your little hug</button>
+  <section id="note" aria-live="polite">
+    <p>Hey Chetu,</p>
+    <p>Naaku ee mood swings gurinchi antha teliyadu, but ninnu understand chesukovadaniki nenu definitely try chesthanu.</p>
+    <p> Neeku eppudaina help kavali anna, support kavali anna, lekapothe just matladali anipinchina, nenu always ikkade untanu</p>
+<p>Nuvvu cheppedi vinadaniki, neeku support ga undadaniki, whatever it takes I'll always be there.</p>
+    <p>Take your time, be kind to yourself, and remember that you don't have to face everything alone. I hope this little message makes your day feel a bit lighter.</p>
+<p> Nuvvu alone kaadu... I'm always here for you  chetu..❤️</p>
+    <div class="sign">A warm hug for you, Chetu🤗🤗🤗❤️</div>
+    <div class="small">One moment at a time. You're doing okay.</div>
+  </section>
+</div>
+<script>
+  document.getElementById('open').addEventListener('click', function () {
+    document.getElementById('note').style.display = 'block';
+    this.style.display = 'none';
+  });
+  const symbols = ['♡','♥','✿'];
+  for (let i = 0; i < 15; i++) {
+    const el = document.createElement('span');
+    el.className = 'petal';
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.animationDuration = (9 + Math.random() * 9) + 's';
+    el.style.animationDelay = (-Math.random() * 15) + 's';
+    el.style.fontSize = (13 + Math.random() * 15) + 'px';
+    document.body.appendChild(el);
+  }
+</script>
+</body>
+</html>
